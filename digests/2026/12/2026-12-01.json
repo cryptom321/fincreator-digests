@@ -1,0 +1,14 @@
+{
+  "closed": [],
+  "closed_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "day": "2026-12-01",
+  "digest": "f4bd2f371d0f3c8dc280bc074b6bd0cabbf36c6c645eccf557fcabb8c651d67e",
+  "excluded": [],
+  "excluded_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "generated_at": "2026-12-02T00:10:00.015923Z",
+  "kind": "daily",
+  "prev_digest": "86238976717c3e6e16ee12d11955fbdc3402bd33aa970f345f0123903eb87160",
+  "published": [],
+  "published_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "v": 1
+}
