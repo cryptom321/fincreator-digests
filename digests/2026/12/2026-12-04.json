@@ -1,0 +1,76 @@
+{
+  "closed": [
+    {
+      "basis": "close",
+      "id": 388,
+      "outcome_hash": "ecdc629978c50b265b089a6ad3ef978de141085ab9daf7d55fde10932ab000ec"
+    },
+    {
+      "basis": "close",
+      "id": 389,
+      "outcome_hash": "d99b1749cb92cbad8799cf2e71514548c703f9ad2ef88ea7b90913e4549d75bd"
+    },
+    {
+      "basis": "close",
+      "id": 390,
+      "outcome_hash": "42999378acaebc9ebfa7f3d3237057b212600436f1bca7480cc238a58e279b48"
+    },
+    {
+      "basis": "close",
+      "id": 391,
+      "outcome_hash": "b2c54f9e484d4825a826f755226544f8fbba42ec83f0b9ef9f13605caa941b92"
+    },
+    {
+      "basis": "close",
+      "id": 394,
+      "outcome_hash": "87fc579c11f9fd5de3663fe5bf7c8a93ca407a737235949475157bc3b2cd8e34"
+    }
+  ],
+  "closed_root": "668152af8c15e9c890f6831c0b603f610f4f6ef9c0ee678bebf79a8d7c008523",
+  "day": "2026-12-04",
+  "digest": "8cc72b3a8728131079aca15c5eb248247ff6b4ce4049eb2659971bc75a4bc208",
+  "excluded": [],
+  "excluded_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "generated_at": "2026-12-05T00:10:00.017377Z",
+  "kind": "daily",
+  "prev_digest": "fb883519a9b48cd92aee8017c7486ce66555ece1fd92a85d72ff2385c7724dc9",
+  "published": [
+    {
+      "basis": "publish",
+      "call_hash": "fe33d34c65b857cddb09ba0b0b68fb93557f7ff1f3c784354d69e2a8b8fc276e",
+      "id": 388
+    },
+    {
+      "basis": "publish",
+      "call_hash": "c559fbdda6b8f78c42b8a8dd6c6dea44ee49939b2ea5ed86a3667e1d4cb9d24c",
+      "id": 389
+    },
+    {
+      "basis": "publish",
+      "call_hash": "a3857f205c43e825f362f7a9702c0e141da625cf60c2dc78b6917d72fd17e970",
+      "id": 390
+    },
+    {
+      "basis": "publish",
+      "call_hash": "f6e61e1ae074e0167c3c28796bdeb1357c4723300bb3a4f02161ccb78f4bfcca",
+      "id": 391
+    },
+    {
+      "basis": "publish",
+      "call_hash": "06a481bd2a2ffbd8744d64c8c7dcbccb14fbd054dba4041645ff66cbfcb251c3",
+      "id": 392
+    },
+    {
+      "basis": "publish",
+      "call_hash": "50f353329b07f48a61c0a8c18508c8dce43c44f4d3110fd48cef49880e7a54ff",
+      "id": 393
+    },
+    {
+      "basis": "publish",
+      "call_hash": "9d020b4701675e6997905c8cba046f019be19327cf91228ac7cd098cea3331ab",
+      "id": 394
+    }
+  ],
+  "published_root": "b16395ab3c525ff51e321cd107a8173cbcb63ae3775e4b10619d2c87ff026649",
+  "v": 1
+}
