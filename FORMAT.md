@@ -54,6 +54,11 @@ The outcome hash is taken in the same transaction that closes the call.
 | `close_price` | price |
 | `result` | `"win"` / `"loss"` / `"breakeven"` (gross) |
 
+`result` is inside the bytes the outcome hash commits to. A digest file may
+still omit `result` on the closed entry (see below). Omitting it there does
+not change the outcome hash, and it does not stop you recomputing that hash
+from the outcome payload.
+
 ## Digest file
 
 Files are pretty-printed for reading. The hashes below are always taken over
@@ -67,7 +72,7 @@ canonical JSON, never over the file's own bytes.
   "generated_at": time,
   "prev_digest": the previous file's digest, or null for the first,
   "published": [{"id", "call_hash", "basis"}],     basis: publish | late | backfill
-  "closed":    [{"id", "outcome_hash", "basis"}],  basis: close | backfill
+  "closed":    [{"id", "outcome_hash", "basis", "result"?}],  basis: close | backfill
   "excluded":  [{"id", "reason", "excluded_at"}],
   "published_root": hash(published),
   "closed_root":    hash(closed),
@@ -76,6 +81,22 @@ canonical JSON, never over the file's own bytes.
   "note": (backfill only)
 }
 ```
+
+`result` on a closed entry is optional. It is `"win"`, `"loss"`, or
+`"breakeven"` when the publisher includes it, and absent otherwise.
+
+Verification does not require the field:
+
+- `closed_root` is the hash of the closed list exactly as that file stores
+  it. A list without `result` and a list with `result` are different bytes,
+  and each file's root matches its own list. Checking a file recomputes the
+  root from the list in the file. It does not add or remove `result` first.
+- `outcome_hash` is checked by recomputing the outcome payload, which always
+  includes `result`, and comparing it with the hash the file lists. You do
+  not need `result` written on the closed entry to do that.
+- A file published without `result` verifies as it stands. Do not rewrite it
+  to add or drop the field: that would change `closed_root` and the file
+  digest, and every later file names the previous digest.
 
 What goes into a daily file:
 
