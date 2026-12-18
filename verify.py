@@ -1,29 +1,33 @@
 #!/usr/bin/env python3
-"""Check FinCreator's published calls against this repository. Standard library only.
+"""Check published call fingerprints against this repository. Standard library only.
 
     python verify.py chain               # every digest file: roots, digest, chain
-    python verify.py call 123            # one call: its hash, and where it is listed
+    python verify.py call 123 --api URL  # one call: its hash, and where it is listed
 
-`call` fetches the call's public record from the FinCreator API, recomputes
-SHA-256 over the exact bytes it says were hashed, prints those bytes' fields so
-you can compare them with what was published, and finds the hash in the digest
-files here. Run it from a clone of this repository (or pass --repo).
+`call` reads one call from the API base you pass with --api (or from the
+default below, when one was configured), recomputes SHA-256 over the exact
+bytes that record says were hashed, and finds the hash in the digest files
+here. Run it from a clone of this repository (or pass --repo).
 
 What a match means: the call's stored fields are the ones that were
 fingerprinted on the day the digest lists. It is tamper-evident, not
 tamper-proof: an edit cannot be prevented, only made visible.
+
+A closed entry may include `result` or omit it. Roots hash the lists as
+stored, so both shapes verify, and a file that was published without
+`result` still verifies unchanged.
 """
 
 import argparse
 import glob
 import hashlib
+import http.client
 import json
 import os
 import sys
-import urllib.error
-import urllib.request
+import urllib.parse
 
-DEFAULT_API = "https://fincreator-production.up.railway.app"
+DEFAULT_API = ""
 
 
 def canonical(value):
@@ -59,6 +63,12 @@ def load_digests(repo):
 
 
 def check_file(path, doc):
+    """Recompute each list's root and the file digest.
+
+    `result` on a closed entry is optional. The root is the hash of the list
+    as stored, so a file that omits `result` and a file that includes it both
+    verify. An already-published file is left as it was.
+    """
     problems = []
     for name in ("published", "closed", "excluded"):
         if sha256_hex(canonical(doc[name])) != doc[f"{name}_root"]:
@@ -101,12 +111,37 @@ def cmd_chain(args):
 
 
 def fetch_call(api, signal_id):
+    if not api:
+        sys.exit("`call` needs an API base: pass --api")
     url = f"{api.rstrip('/')}/api/public/signals/{signal_id}"
-    try:
-        with urllib.request.urlopen(url, timeout=20) as response:
-            return json.load(response)
-    except urllib.error.HTTPError as exc:
-        sys.exit(f"{url}: HTTP {exc.code}")
+    # http.client, not urllib.request.urlopen: urlopen also opens file: and
+    # other schemes, and bandit rejects every urlopen. Only http and https.
+    for _ in range(5):
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme not in ("https", "http") or not parts.hostname:
+            sys.exit(f"{url}: API base must be http or https")
+        path = parts.path or "/"
+        if parts.query:
+            path = f"{path}?{parts.query}"
+        connection_cls = (
+            http.client.HTTPSConnection if parts.scheme == "https" else http.client.HTTPConnection
+        )
+        connection = connection_cls(parts.hostname, parts.port, timeout=20)
+        try:
+            connection.request("GET", path)
+            response = connection.getresponse()
+            body = response.read()
+            status = response.status
+            location = response.getheader("Location")
+        finally:
+            connection.close()
+        if status in (301, 302, 303, 307, 308) and location:
+            url = urllib.parse.urljoin(url, location)
+            continue
+        if status >= 400:
+            sys.exit(f"{url}: HTTP {status}")
+        return json.loads(body.decode("utf-8"))
+    sys.exit(f"{url}: too many redirects")
 
 
 def find(docs, signal_id, key, value):
@@ -151,9 +186,9 @@ def cmd_call(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verify FinCreator call fingerprints.")
+    parser = argparse.ArgumentParser(description="Verify call fingerprints in this repository.")
     parser.add_argument("--repo", default=os.path.dirname(os.path.abspath(__file__)), help="path to a clone of this repository")
-    parser.add_argument("--api", default=DEFAULT_API, help="FinCreator API base URL")
+    parser.add_argument("--api", default=DEFAULT_API, help="API base for `call`")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("chain")
     one = sub.add_parser("call")
