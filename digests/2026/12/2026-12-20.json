@@ -1,0 +1,30 @@
+{
+  "closed": [],
+  "closed_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "day": "2026-12-20",
+  "digest": "b3e50e2509eafb1775ee6f33090da8bc5a0a420acb8d4bec37e0db990b44560f",
+  "excluded": [],
+  "excluded_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "generated_at": "2026-12-21T00:10:00.043942Z",
+  "kind": "daily",
+  "prev_digest": "bbd9c505e4b7d6d3089215155278bc42bd8e31902b6f461ae4a0c906d42f9bbe",
+  "published": [
+    {
+      "basis": "publish",
+      "call_hash": "e6e944529cb02802b23b7b55ef0c6a6ecf678c3d8027c5ce3f55a395ca0e7102",
+      "id": 420
+    },
+    {
+      "basis": "publish",
+      "call_hash": "da24bc01aa4d8ee490722880f5e65dc097caa58bad8eda57012caf67916e03b5",
+      "id": 421
+    },
+    {
+      "basis": "publish",
+      "call_hash": "8ab497c2007a5707b19f6d4cd86504c7e435ff5ae0309a1258f14b42080ed9f7",
+      "id": 422
+    }
+  ],
+  "published_root": "7a2ffbf502d8e7e011a9d821b15a1388945fe68b0b61b6bc17ce3e033b911f46",
+  "v": 1
+}
