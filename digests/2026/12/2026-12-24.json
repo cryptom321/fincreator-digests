@@ -1,0 +1,30 @@
+{
+  "closed": [
+    {
+      "basis": "close",
+      "id": 426,
+      "outcome_hash": "23de47a2e37c7842c5c72ba9d8bb021619eb43d3258934be7362a92ae4089d33"
+    },
+    {
+      "basis": "close",
+      "id": 427,
+      "outcome_hash": "554c6f508d74f74cd2b98f9d4e843cc5811a23752e0daa90628a5c967b6b3416"
+    },
+    {
+      "basis": "close",
+      "id": 428,
+      "outcome_hash": "0642258584e670217003d98826f979a6c831a833a9c02f2a4ca92917d647b8ad"
+    }
+  ],
+  "closed_root": "be682f6dd42befc4842a57518ed56f101d087dc0fcc0322c9cd217362352ae09",
+  "day": "2026-12-24",
+  "digest": "9667c39e3054db1ebda3db02376f4762064df649ab5bacae71189ffa983f8ec7",
+  "excluded": [],
+  "excluded_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "generated_at": "2026-12-25T00:10:00.181550Z",
+  "kind": "daily",
+  "prev_digest": "ec4138aa35627309e66a695511efa4e77eee70faee1ae80eb795ddb66ee4ecfe",
+  "published": [],
+  "published_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "v": 1
+}
