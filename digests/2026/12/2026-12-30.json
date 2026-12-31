@@ -1,0 +1,20 @@
+{
+  "closed": [
+    {
+      "basis": "close",
+      "id": 431,
+      "outcome_hash": "a1e3baf1b419f25a61adfa2ddb93a6d924f6316111765d114df7aefc1307f930"
+    }
+  ],
+  "closed_root": "7a692153b8452643a639c2a76a26caff90159ce1a610a946d2a6fb1e230be163",
+  "day": "2026-12-30",
+  "digest": "211c0876b7579b519d7914faf54ee0d78b191c810b1ff9c864fb593c11d2d32a",
+  "excluded": [],
+  "excluded_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "generated_at": "2026-12-31T00:10:00.281631Z",
+  "kind": "daily",
+  "prev_digest": "cf650448dda25bc68a0c05951dbcea5ff07523adbae49e3f36fa0b5885b65230",
+  "published": [],
+  "published_root": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "v": 1
+}
